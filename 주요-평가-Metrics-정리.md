@@ -1,4 +1,4 @@
-### Main topic: Accuracy, Precision, Recall, ROC curve, PR curve
+### Main Topic: Accuracy, Precision, Recall, ROC curve, PR curve
 
 ## TP, TN, FP, FN
 * T: 맞게 예측한 것(True)
@@ -21,11 +21,11 @@
 
 * 단점
 
-데이터 label이 한쪽으로 편중되어 있을 때(prevalence), 대부분의 데이터를 편중된 label로 예측하는 모델은 Accuracy는 높을 수 있지만 그렇다고 해서 성능이 뛰어나다고 단정지을 수 없다.
+  데이터 label이 한쪽으로 편중되어 있을 때(prevalence), 대부분의 데이터를 편중된 label로 예측하는 모델은 Accuracy는 높을 수 있지만 그렇다고 해서 성능이 뛰어나다고 단정지을 수 없다.
 
-예를 들어, 암이 걸린 환자가 전체의 1%라고 했을 때, 모든 환자가 암이 아니라고 예측할 경우 Accuracy는 99%로 매우 높으나, 암에 걸린 환자를 찾아내지 못하였으므로 좋은 모델이라고 할 수 없다.
+  예를 들어, 암이 걸린 환자가 전체의 1%라고 했을 때, 모든 환자가 암이 아니라고 예측할 경우 Accuracy는 99%로 매우 높으나, 암에 걸린 환자를 찾아내지 못하였으므로 좋은 모델이라고 할 수 없다.
 
-이럴 때에 Accuracy 대신 사용할 수 있는 metrics로는 ROC curve와 PR curve가 있다.
+  이럴 때에 Accuracy 대신 사용할 수 있는 metrics로는 ROC curve와 PR curve가 있다.
 
 ## Precision
 * 식
@@ -88,8 +88,7 @@ Threshold를 통해 보는 ROC curve는 FP와 FN사이의 trade-off를 조정하
 우리는 여태 prevalence가 항상 일정하다는 가정 하에 metrics를 만들었다. 하지만 실제 상황에서는 데이터가 달라짐에 따라 데이트의 prevalence도 달라지고 모델의 성능도 달라질 수 있다. PR(Precision-Recall) curve를 이용하면 이러한 점을 잡아낼 수 있다.
 
 PR curve의 x축은 recall, y축은 precision이다. 그래프가 base line 윗쪽에 있는 경우 이 모델을 쓸 만하다고 판단한다.
-
-Base line = (Positive data size) / (Positive data size + Total data size)
+(Base line = (Positive data size) / (Positive data size + Total data size))
 
 ROC curve AUC와 마찬가지로, PR curve AUC가 1에 가까울수록 (높을수록) 성능이 좋다는 것을 의미한다.
 
@@ -97,7 +96,7 @@ ROC curve AUC와 마찬가지로, PR curve AUC가 1에 가까울수록 (높을�
 
 왼쪽은 ROC curve, 오른쪽은 PR curve이다. 이 둘은 같은 정보(TP, TN, FP, FN)만을 가지고 만든 curve이지만 이 정보들이 다른 방식으로 사용된다. 다양한 prevalence의 데이터셋에 대하여 ROC curve는 비슷한 형태를 보여 어떤 데이터셋에서 성능이 좋은지를 확인할 수 없다. 모델이 모든 데이터셋에 대하여 비슷한 성능을 가진다고 생각할 수도 있다. 하지만 PR curve를 통하여 모델이 어떤 데이터셋에서 좋은 성능을 보여주는지 확인할 수 있다.
 
-또한 PR curve는 크게 편향된 데이터에서의 성능을 측정할 때, ROC curve보다 좋은 metric으로 여겨진다. 그 이유는 다음 예시를 통하여 확인한다.
+또한 **PR curve는 크게 편향된 데이터에서의 성능을 측정할 때, ROC curve보다 좋은 metric으로 여겨진다.** Negative 데이터가 positive 데이터에 비해 압도적으로 많을 때, PR curve는 TN을 고려하지 않기 때문이다. 다음 예시를 통하여 직접 차이를 느껴보자.
 
 * 총 데이터: 1,000,000개, Positive 데이터: 100개
 * Method 1: 100개를 P로 predict, 90개가 맞음. -> TP = 90, TN = 999890, FP = 10, FN = 10.
@@ -105,10 +104,10 @@ ROC curve AUC와 마찬가지로, PR curve AUC가 1에 가까울수록 (높을�
 * ROC curve
   * Method 1: 0.9 TPR, 0.00001 FPR
     * TPR = TP/(TP + FN) = 90/(90 + 10) = 0.9
-    * FPR = FP/(FP + TN) = 10/(10 + 999890) = 0.00001
+    * FPR = FP/(FP + **TN**) = 10/(10 + **999890**) = 0.00001
   * Method 2: 0.9 TPR, 0.00191 FPR **(difference of 0.0019)**
     * TPR = TP/(TP + FN) = 90/(90 + 10) = 0.9
-    * FPR = FP/(FP + TN) = 1910/(1910 + 997990) = 0.0019
+    * FPR = FP/(FP + **TN**) = 1910/(1910 + **997990**) = 0.0019
 * PR curve
   * Method 1: 0.9 precision, 0.9 recall
     * Precision = TP/(TP + FP) = 90/(90 + 10) = 0.9
