@@ -26,17 +26,34 @@
 #### 4. TensorRT Run-Time Inference
 
 ## [RESTful Inference with the TensorRT Container and NVIDIA GPU Cloud](https://devblogs.nvidia.com/tensorrt-container/)
+
 #### Getting the TensorRT Container
 1. [Docker, nvidia-docker 설치](https://docs.nvidia.com/deeplearning/dgx/user-guide/index.html#installdocker)
 2. [Nvidia GPU Cloud 가입 및 API Key 생성](https://docs.nvidia.com/ngc/ngc-getting-started-guide/index.html)
 ```
 $ docker login nvcr.io
-Username:
-Password:
+  Username:
+  Password:
 $ docker pull nvcr.io/nvidia/tensorrt:17.12
-$ nvidia-docker run -it --rm nvcr.io/nvidia/tensorrt:17.12
 ```
 
+#### 맛보기
+The container includes all the TensorRT C++ and Python examples.
+```
+$ nvidia-docker run -it --rm nvcr.io/nvidia/tensorrt:17.12
+```
+To build the C++ you just need to run make. The sample binaries are placed in /workspace/tensorrt/bin.
+```
+$ cd /workspace/tensorrt/samples
+$ make
+$ cd /workspace/tensorrt/bin
+$ ./sample_mnist
+```
+The TensorRT Python examples are also available and equally easy to execute.
+```
+$ cd /workspace/tensorrt/python/examples
+$ python mnist_api.py ../data
+```
 
 
 -------------------------
