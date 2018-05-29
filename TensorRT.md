@@ -27,12 +27,19 @@
 
 ## [RESTful Inference with the TensorRT Container and NVIDIA GPU Cloud](https://devblogs.nvidia.com/tensorrt-container/)
 #### Getting the TensorRT Container
+1. [Docker, nvidia-docker 설치](https://docs.nvidia.com/deeplearning/dgx/user-guide/index.html#installdocker)
+2. [Nvidia GPU Cloud 가입 및 API Key 생성](https://docs.nvidia.com/ngc/ngc-getting-started-guide/index.html)
 ```
+$ docker login nvcr.io
+Username:
+Password:
 $ docker pull nvcr.io/nvidia/tensorrt:17.12
+$ nvidia-docker run -it --rm nvcr.io/nvidia/tensorrt:17.12
 ```
 
 
 
+-------------------------
 
 NVIDIA TensorRT ™는 NVIDIA GPU에서 고성능 inference을 용이하게하는 C++ 라이브러리입니다. (a high-performance deep learning inference optimizer and runtime for deep learning applications)
 
