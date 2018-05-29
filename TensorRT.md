@@ -1,8 +1,63 @@
-https://developers-kr.googleblog.com/2018/05/tensorrt-integration-with-tensorflow.html
+## Introduction: [TensorRT 3: Faster TensorFlow Inference and Volta Support](https://devblogs.nvidia.com/tensorrt-3-faster-tensorflow-inference/) 
+* Key highlights of TensorRT 3 include:
+  * **TensorFlow Model Importer**: a convenient API to import, optimize and generate inference runtime engines from TensorFlow trained models
+  * **Python API**: an easy to use use Python interface for improved productivity
+  * **Volta Tensor Core Support**: delivers up to 3.7x faster inference performance on Tesla V100 vs. Tesla P100 GPUs
 
-TensorRT는 inference에 맞게 딥러닝 모델을 최적화하는 라이브러리이자 프로덕션 환경에서 GPU에 배포하기 위한 런타임을 생성하는 라이브러리입니다.
+#### Why Does Inference Need a Dedicated Solution?
+* High throughput
+* Low response time
+* Power efficient
+* Deployment-grade solution
+
+#### Example: Deploying a TensorFlow model with TensorRT ([example code](https://github.com/parallel-forall/code-samples/tree/master/posts/TensorRT-3.0))
+1. **Import and optimize trained models to generate inference engines**
+  We perform this step only once, prior to deployment. We use TensorRT to parse a trained model and perform optimizations for specified parameters such as batch size, precision, and workspace memory for the target deployment GPU. The output of this step is an optimized inference execution engine which we serialize a file on disk called a plan file. 
+2. **Deploy generated runtime inference engine for inference**
+  This is the deployment step. We load and deserialize a saved plan file to create a TensorRT engine object, and use it to run inference on new data on the target deployment platform.
+
+#### 1. Importing a trained model
+#### 2. TensorRT Optimizations
+* Layer and tensor fusion and elimination of unused layers
+* FP16 and INT8 reduced precision calibration
+* Target-specific autotuning
+* Efficient memory reuse
+#### 3. Serializing Optimized TensorRT Engines
+#### 4. TensorRT Run-Time Inference
+
+## [RESTful Inference with the TensorRT Container and NVIDIA GPU Cloud](https://devblogs.nvidia.com/tensorrt-container/)
+#### Getting the TensorRT Container
+```
+$ docker pull nvcr.io/nvidia/tensorrt:17.12
+```
+
+
+
+
+NVIDIA TensorRT ™는 NVIDIA GPU에서 고성능 inference을 용이하게하는 C++ 라이브러리입니다. (a high-performance deep learning inference optimizer and runtime for deep learning applications)
+
+TensorRT는 network definition을 받아와서 tensor들과 layer들을 병합하고, weights를 변환하고, 효율적인 intermediate data format을 선택하고, layer parameters와 측정된 성능을 기반으로 대형 kernel catalog에서 선택하는 방법으로 network를 최적화합니다.
+
+TensorRT를 이용하여 모든 딥러닝 프레임워크로부터 학습된 모델을 import할 수 있습니다. 최적화를 적용한 이후에는, TensorRT는 Tesla GPU에서 성능을 최대화하는 특정 kernel에 해당하는 platform(datacenter / Jetson embedded platforms / NVIDIA DRIVE autonomous driving platforms)을 선택합니다. TensorRT는 CUDA platform을 이용하는 모든 NVIDIA GPUs에서 작동합니다. NVIDIA는 production deployment를 위하여 Tesla V100, P100, P4, P40 GPUs를 추천합니다.
 
 ![](https://lh4.googleusercontent.com/Ce9TjHdzjDZtAiFEN9Fg1O9yzkKw5wjBzWP7Gm51dIgt9idkSh_YBy8EBuIwjWUSlNa7pevbYFHe4kCfKbcgjb67Elocf4o5eBfUElinEoG0P6gJkiHmbiPHPqqjko0Q7f2O2070)
 
-## TensorRT 설치
+## Installing TensorRT 3.0.4
+https://docs.nvidia.com/deeplearning/sdk/tensorrt-install-guide/index.html
+
 https://github.com/tensorflow/tensorflow/tree/r1.7/tensorflow/contrib/tensorrt
+
+TensorRT에서 제공하는 installation guide를 참고하였습니다.
+
+* Getting Started
+  * TensorRT python API: PyCUDA (Chapter 7. Installing PyCUDA)
+  * CUDA Toolkit 8.0 or 9.0
+  * TensorFlow v1.3 with GPU acceleration enabled
+  * C++ API만 필요하다면 debian packages labeled Python or the whl files를 설치할 필요가 없습니다.
+
+* Downloading TensorRT
+  * 
+
+### Reference 
+https://developers-kr.googleblog.com/2018/05/tensorrt-integration-with-tensorflow.html
+https://developer.nvidia.com/tensorrt
