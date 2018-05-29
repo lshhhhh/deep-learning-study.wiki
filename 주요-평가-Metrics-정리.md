@@ -85,34 +85,46 @@ Threshold를 통해 보는 ROC curve는 FP와 FN사이의 trade-off를 조정하
 위 그림에서 A와 B의 AUC는 같으나, 둘은 다른 모양의 curve이다. 이를 활용하면, 높은 specificity를 띄는 A 모델에서 positive가 나오면 positive라고 확신(rule-in)할 수 있고, 높은 sensitivity를 띄는 B 모델에서 negative로 나오면 negative라고 확신(rule-out)할 수 있다.
 
 ## PR curve
-우리는 여태 prevalence가 항상 일정하다는 가정 하에 metrics를 만들었다. 하지만 실제 상황에서는 데이터가 달라짐에 따라 데이트의 prevalence도 달라지고 모델의 성능도 달라질 수 있다. PR(Precision-Recall) curve를 이용하면 이러한 점을 잡아낼 수 있다.
 
 PR curve의 x축은 recall, y축은 precision이다. 그래프가 base line 윗쪽에 있는 경우 이 모델을 쓸 만하다고 판단한다.
 (Base line = (Positive data size) / (Positive data size + Total data size))
 
-ROC curve AUC와 마찬가지로, PR curve AUC가 1에 가까울수록 (높을수록) 성능이 좋다는 것을 의미한다.
+![](https://classeval.files.wordpress.com/2015/06/perfect-precision-recall-curve1.png?w=420&h=224)
+
+ROC curve AUC와 마찬가지로, PR curve AUC가 1에 가까울수록 (높을수록) 성능이 좋다는 것을 의미한다. 
+
+### PR AUC vs ROC AUC
+
+1. 
+
+우리는 여태 모델에 넣는 데이터의 prevalence가 항상 일정하다는 가정 하에 metrics를 만들었다. 하지만 실제 상황에서는 데이터가 달라짐에 따라 데이터의 prevalence도 달라지고 한 모델의 성능도 달라질 수 있다. PR(Precision-Recall) curve를 이용하면 이러한 점을 잡아낼 수 있다.
 
 ![](https://lukeoakdenrayner.files.wordpress.com/2018/01/fig-5-roc-curves-and-precision-recall-pr-curves-for-predicting-secretory-ppis-from.png?w=500)
 
-왼쪽은 ROC curve, 오른쪽은 PR curve이다. 이 둘은 같은 정보(TP, TN, FP, FN)만을 가지고 만든 curve이지만 이 정보들이 다른 방식으로 사용된다. 다양한 prevalence의 데이터셋에 대하여 ROC curve는 비슷한 형태를 보여 어떤 데이터셋에서 성능이 좋은지를 확인할 수 없다. 모델이 모든 데이터셋에 대하여 비슷한 성능을 가진다고 생각할 수도 있다. 하지만 PR curve를 통하여 모델이 어떤 데이터셋에서 좋은 성능을 보여주는지 확인할 수 있다.
+왼쪽은 ROC curve, 오른쪽은 PR curve이다. 이 둘은 같은 정보를 가지고 만든 curve이지만 이 정보들이 다른 방식으로 사용되고 해석된다. 다양한 prevalence의 데이터셋에 대하여 ROC curve는 비슷한 형태를 보여 어떤 데이터셋에서 성능이 좋은지를 확인할 수 없다. 모델이 모든 데이터셋에 대하여 비슷한 성능을 가진다고 생각할 수도 있다. 하지만 PR curve를 통하여 모델이 어떤 데이터셋에서 좋은 성능을 보여주는지 확인할 수 있다.
 
-또한 **PR curve는 크게 편향된 데이터에서의 성능을 측정할 때, ROC curve보다 좋은 metric으로 여겨진다.** Negative 데이터가 positive 데이터에 비해 압도적으로 많을 때, PR curve는 TN을 고려하지 않기 때문이다. 다음 예시를 통하여 직접 차이를 느껴보자.
+2. 
+
+또한 **PR curve는 크게 편향된 데이터에서의 성능을 측정할 때, ROC curve보다 좋은 metric으로 여겨진다.** Negative 데이터가 positive 데이터에 비해 압도적으로 많을 때, **PR curve는 TN을 고려하지 않기** 때문이다. (TN은 negative 데이터를 negative라고 예측한 것인데, 지금과 같은 상황에서는 negative 데이터가 대부분이기 때문에 negative를 negative라고 예측한 것은 그다지 유용한 정보가 아니다.) 
+
+다음 예시를 통하여 직접 차이를 느껴보자.
 
 * 총 데이터: 1,000,000개, Positive 데이터: 100개
-* Method 1: 100개를 P로 predict, 90개가 맞음. -> TP = 90, TN = 999890, FP = 10, FN = 10.
-* Method 2: 2000개를 P로 predict, 90개가 맞음. -> TP = 90, TN = 997990, FP = 1910, FN = 10.
+* Model 1: **100개를 P로 predict했는데, 90개가 맞음.** -> TP = 90, TN = 999890, FP = 10, FN = 10.
+* Model 2: **2000개를 P로 predict했는데, 90개가 맞음.** -> TP = 90, TN = 997990, FP = 1910, FN = 10.
+* **Model 1이 더 뛰어난 model임을 알 수 있다.** 하지만 ROC curve의 TPR, FPR은 이에 대한 차등을 두지 않는다.
 * ROC curve
-  * Method 1: 0.9 TPR, 0.00001 FPR
+  * Model 1: 0.9 TPR, 0.00001 FPR
     * TPR = TP/(TP + FN) = 90/(90 + 10) = 0.9
     * FPR = FP/(FP + **TN**) = 10/(10 + **999890**) = 0.00001
-  * Method 2: 0.9 TPR, 0.00191 FPR **(difference of 0.0019)**
+  * Model 2: 0.9 TPR, 0.00191 FPR **(difference of 0.0019)**
     * TPR = TP/(TP + FN) = 90/(90 + 10) = 0.9
     * FPR = FP/(FP + **TN**) = 1910/(1910 + **997990**) = 0.0019
 * PR curve
-  * Method 1: 0.9 precision, 0.9 recall
+  * Model 1: 0.9 precision, 0.9 recall
     * Precision = TP/(TP + FP) = 90/(90 + 10) = 0.9
     * Recall = TP/(TP + FN) = 90/(90 + 10) = 0.9
-  * Method 2: 0.045 precision **(difference of 0.855)**, 0.9 recall
+  * Model 2: 0.045 precision **(difference of 0.855)**, 0.9 recall
     * Precision = TP/(TP + FP) = 90/(90 + 1910) = 0.045
     * Recall = TP/(TP + FN) = 90/(90 + 10) = 0.9
 
@@ -124,7 +136,7 @@ ROC curve AUC와 마찬가지로, PR curve AUC가 1에 가까울수록 (높을�
 
 
 ***
-[Reference]
+**[Reference]**
 
 * [The philosophical argument for using ROC curves](https://lukeoakdenrayner.wordpress.com/2018/01/07/the-philosophical-argument-for-using-roc-curves/)
 * [ROC의 AUC 구하기](http://adnoctum.tistory.com/121)
