@@ -55,6 +55,42 @@ $ cd /workspace/tensorrt/python/examples
 $ python mnist_api.py ../data
 ```
 
+#### Using Your Own Model
+First you must freeze your TensorFlow model to make it suitable for inference. Let’s assume you’ve saved the frozen model into /home/dev/mymodels/model_frozen.pb. You must also create a labels file. Save this file as /home/dev/mymodels/model_labels.txt. You can see examples of labels file in the container (/workspace/tensorrt_server/*_labels.txt).
+
+Now that you have your trained model and labels you need to make those files available within the container. Do this by using the docker --mount flag to map /home/dev/mymodels on your host system to /tmp/mymodels within the container.
+
+```
+$ nvidia-docker run -p 8000:8000 -it --rm --name mytensorrt --mount type=bind,source=/home/dev/mymodels,target=/tmp/mymodels nvcr.io/nvidia/tensorrt:17.12
+
+/workspace# ls /tmp/mymodels
+model_frozen.pb
+model_labels.txt
+```
+
+만들어져있는 script 파일(tensorflow/caffe/onnx)을 복사해오고 자신의 model에 맞게 수정하세요. Specify the name of the input and output nodes in your model and also the format of the input data.
+```
+/workspace/tensorrt_server# cp tensorflow_resnet tensorflow_mymodel
+/workspace/tensorrt_server# cat tensorflow_mymodel
+#!/bin/bash
+
+SERVER_EXEC=tensorrt_server
+MODEL=/tmp/mymodels/model_frozen.pb
+LABELS=/tmp/mymodels/model_labels.txt
+INPUT_NAME=myinput
+INPUT_FORMAT=float32,3,224,224
+OUTPUT_NAME=myoutput
+INFER_DTYPE=float16
+CMD="$SERVER_EXEC -t tensorflow -d $INFER_DTYPE -i $INPUT_NAME -f $INPUT_FORMAT -o $OUTPUT_NAME -m $MODEL -l $LABELS"
+
+$CMD
+```
+Make sure you set INPUT_NAME, INPUT_FORMAT and OUTPUT_NAME appropriately for your model. Now you’re ready to run the REST server using your model. Simply execute the script you just created to start the server.
+
+```
+/workspace/tensorrt_server# bash ./tensorflow_mymodel
+```
+
 
 -------------------------
 
