@@ -40,3 +40,19 @@
 
 ## Deep and Confident Prediction for Time Series at Uber
 > [논문](https://arxiv.org/pdf/1709.01907.pdf)
+
+1. Method
+    * f^(W_hat)(*): trained neural network
+    * W_hat: model의 fitted parameters
+    * y_hat* = f^(W_hat)(x_hat*)
+    * Prediction interval
+      * [y_hat* - z<sub>a/2</sub>n, y_hat* + z<sub>a/2</sub>n]
+      * n를 너무 적게 estimate하면 high false positive rates를 낳는다.
+    1. Prediction uncertainty
+       * Model uncertainty
+       * Model misspecification
+       * Inherent noise
+    2. Model design
+       * Encoder-decoder
+       * Prediction network
+       * Inference
