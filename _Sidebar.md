@@ -9,4 +9,4 @@
 
 ### Etc.
 * [평가 Metrics 정리](/lshhhhh/deep-learning-study/wiki/주요-평가-Metrics-정리)
-* [PRML chapter 5](/lshhhhh/deep-learning-study/wiki/PRML-Chapter-5.-뉴럴-네트워크)
+* [PRML chapter 5](/lshhhhh/deep-learning-study/wiki/PRML-Chapter-5.-뉴럴-네트워크-(발표-참고-자료))
