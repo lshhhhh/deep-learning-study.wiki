@@ -10,10 +10,10 @@ https://lear.inrialpes.fr/~jegou/bishopreadinggroup/chap11.pdf
 
 ## 11.2 마르코프 연쇄 몬테 카를로 (MCMC)
 * 마르코프 연쇄
-  * 식
-    * https://en.wikipedia.org/wiki/Markov_chain
+  * 식 11.37
   * 정적 분포 Stationary distribution (with state diagram, transition matrix)
     * https://cdn-images-1.medium.com/max/1600/0*_Q1cCz6mt7OcXF9I.jpg
+    * https://en.wikipedia.org/wiki/Markov_chain
 * 몬테 카를로
   * https://terms.naver.com/entry.nhn?docId=5141760&cid=60266&categoryId=60266
 * 마르코프 연쇄 몬테 카를로
