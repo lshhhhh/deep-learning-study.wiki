@@ -43,3 +43,5 @@ https://lear.inrialpes.fr/~jegou/bishopreadinggroup/chap11.pdf
 
 ## 11.6 분할 함수 추정
 * 여태 우리는 z 무시했음 - 추정합시다
+
+> 다양한 sampling 구현: http://www.di.fc.ul.pt/~jpn/r/PRML/chapter11.html
