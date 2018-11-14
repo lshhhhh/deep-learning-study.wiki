@@ -1,4 +1,6 @@
 https://cedar.buffalo.edu/~srihari/CSE574/Chap11/Ch11.3-MCMCSampling.pdf
+> 다양한 표집법 구현: http://www.di.fc.ul.pt/~jpn/r/PRML/chapter11.html
+
 #### 11.1 기본적인 표집 알고리즘
 #### 11.2 마르코프 연쇄 몬테 카를로
 #### 11.3 기브스 표집법
@@ -43,5 +45,3 @@ https://lear.inrialpes.fr/~jegou/bishopreadinggroup/chap11.pdf
 
 ## 11.6 분할 함수 추정
 * 여태 우리는 z 무시했음 - 추정합시다
-
-> 다양한 sampling 구현: http://www.di.fc.ul.pt/~jpn/r/PRML/chapter11.html
