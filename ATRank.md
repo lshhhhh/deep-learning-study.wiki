@@ -34,10 +34,11 @@
 
 ### Behavior Embedding Spaces
 > Embedding하기
-* i: bg의 index
-* j: bg<sub>i</sub>에 속한 tuple index (j번째 tuple)
 * 같은 bg<sub>i</sub>에 속한 tuple (a<sub>j</sub>, o<sub>j</sub>, t<sub>j</sub>)들은 같은 embedding building block(f<sub>i</sub>)으로 embed
   * u<sub>ij</sub> = f<sub>i</sub>(a<sub>j</sub>, o<sub>j</sub>, t<sub>j</sub>)
+    > i: bg의 index  
+    > j: bg<sub>i</sub>에 속한 tuple index (j번째 tuple)
+
 * f<sub>i</sub>
   * **o<sub>j</sub>**: raw features를 embedding 후, concat
   * **a<sub>j</sub>, t<sub>j</sub>**: Temporal(시간) & Behavior Type(행동) Encoding
