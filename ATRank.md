@@ -116,6 +116,7 @@
 ### Self-Attention Layer
 > 각 semantic space 안에서의 behavior 관계 capture
 * 코드 ([`multi/model.py`#L417](https://github.com/jinze1994/ATRank/blob/master/multi/model.py#L417))
+* 참고: [A Brief Overview of Attention Mechanism](https://medium.com/syncedreview/a-brief-overview-of-attention-mechanism-13c578ba9129)
 
 ### Downstream Application Network
 > Embedding된 user behavior model을 neural network에 적용
