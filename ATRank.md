@@ -109,14 +109,52 @@
   hist_emb = tf.concat([hist_i_emb, hist_q_emb, hist_c_emb], 1)
   ```
 * **S<sub>k</sub>** = F<sub>P<sub>k</sub></sub>(**S**) (F<sub>P<sub>k</sub></sub>: k번째 semantic space를 만드는 projection 함수)
+  * 코드 ([`multi/model.py`#L421](https://github.com/jinze1994/ATRank/blob/master/multi/model.py#L421))
+    * `num_blocks = k`
+    ```
+    with tf.variable_scope("all", reuse=reuse):
+        with tf.variable_scope("user_hist_group"):
+            for i in range(num_blocks):
+                with tf.variable_scope("num_blocks_{}".format(i)):
+    ```
 * 결론적으로, 
   * u<sub>bg<sub>i</sub></sub> = shape(`group i의 원소(behavior) 수`, `group i의 feature embedding dim`)
   * **S<sub>k</sub>** = shape(`모든 일어난 behavior 수`, `k번째 semantic space dim`)
 
 ### Self-Attention Layer
 > 각 semantic space 안에서의 behavior 관계 capture
-* 코드 ([`multi/model.py`#L417](https://github.com/jinze1994/ATRank/blob/master/multi/model.py#L417))
-* 참고: [A Brief Overview of Attention Mechanism](https://medium.com/syncedreview/a-brief-overview-of-attention-mechanism-13c578ba9129)
+* Self-Attention
+  * Key = Query = Value: `user_history_emb` (= `hist_emb`)
+* 코드 ([`multi/model.py`#L423](https://github.com/jinze1994/ATRank/blob/master/multi/model.py#L423))
+* 참고
+  * Attention?
+    * [A Brief Overview of Attention Mechanism](https://medium.com/syncedreview/a-brief-overview-of-attention-mechanism-13c578ba9129)
+    * [논문 Transformer: Attention is all you need 번역](https://reniew.github.io/43/)
+    * Query, Key, Value?  
+      Query가 어떤 key와 관련되어 있는지 찾기 위해서 모든 key들과 연산한다. 실제 연산을 보면 query와 key를 dot-product한 뒤 softmax를 취하는데, 의미하는 것은 하나의 query가 모든 key들과 연관성을 계산한뒤 그 값들을 확률 값으로 만들어 주는 것이다. 따라서 query가 어떤 key와 높은 확률로 연관성을 가지는지 알게 되는 것이다. 이제 구한 확률값을 value에 곱해서 value에 대해 scaling한다고 생각하면 된다.
+
 
 ### Downstream Application Network
 > Embedding된 user behavior model을 neural network에 적용
+* Vanilla Attention
+  * Key = Value: `user_history_emb` (= `hist_emb`)
+  * Query: `behavior_type_j_emb` (= `i_emb`)
+  * 코드 ([`multi/model.py`#L444](https://github.com/jinze1994/ATRank/blob/2031fd112c0bf5c84beba284492bc4c7dcf476e7/multi/model.py#L444))
+  * Output: `u_emb`
+* 최종 `logits`: 해당 user에 대한 behavior type j의 종류(element)에 대한 score
+  > 예를 들어, user A에 대한 각각의 item id에 대한 click할 score
+  ```
+  self.logits = i_b + tf.reduce_sum(tf.multiply(u_emb, i_emb), 1)
+  ```  
+
+* `loss`
+  ```
+  self.loss = tf.reduce_mean(
+                  tf.nn.sigmoid_cross_entropy_with_logits(
+                      logits=self.logits,
+                      labels=self.y)
+                  ) + self.config['regulation_rate'] * l2_norm
+  ```
+***
+
+> Self-Attention, Vanilla-Attention 모두 multi-head attention을 사용
