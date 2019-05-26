@@ -7,7 +7,7 @@
 ### Paper
 * [Prediction for Time Series at Uber](/lshhhhh/deep-learning-study/wiki/Prediction-for-Time-Series-at-Uber)
 * [ATRank: User Embedding](/lshhhhh/deep-learning-study/wiki/atrank)
-* [Deep RL for SS-RTB](/lshhhhh/deep-learning-study/wiki/Deep-RL-for-SS-RTB)
+* [Deep RL for SS-RTB](/lshhhhh/deep-learning-study/wiki/Deep-Reinforcement-Learning-for-Sponsored-Searched-Real-time-Bidding)
 
 ### Etc.
 * [평가 Metrics 정리](/lshhhhh/deep-learning-study/wiki/주요-평가-Metrics-정리)
