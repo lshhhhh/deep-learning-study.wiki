@@ -87,15 +87,15 @@ DNN layer sizes | [15, 300, 200, 100]
 (i) How does the DRL algorithm works for search auction data?  
 (ii) Does RMDP outperform AMDP under changing environment?  
 (iii) Is the multi-agent problem well handled by M-RMDP?  
-1. Single-agent
-2. Multi-agent
+1. Single-agent analysis
+2. Multi-agent analysis
 
 ### Online
 * Metrics
    * Key metric: `PUR_AMT / COST`
    * +: `CVR`, `ROI`, `PPC`
-1. Single-agent
-2. Multi-agent
-3. Convergence
+1. Single-agent analysis
+2. Multi-agent analysis
+3. Convergence analysis
     * 150 m sample batch가 진행되고 나서야 converge -> DQN algorithm은 data expensive
     * Optimal policy를 찾기 위해서는 방대한 양의 데이터와 episode가 필요
