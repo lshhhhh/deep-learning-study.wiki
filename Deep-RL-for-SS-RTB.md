@@ -28,28 +28,66 @@
   * 하루에 1억(100 m) auctions
 
 ## Methodology
-### Sketch model
-* State _s_: _<b, t, auct>_
-  * _b_: the budget left for the ad
+### Robust MDP model
+* `Figure 2: Patterns of Different Level Clicks`에 따르면 hour-level curve가 두 날짜에 대하여 가장 비슷한 패턴을 가진다.
+* State **_s_**: _<b, t, auct>_
+  * **_b_**: the budget left for the ad
     * not the budget preset by the advertiser
     * the cost that the ad expects to expend in the left steps of auctions
-  * _t_: step number of sequence
-  * _auct_: feature vector
-* Action _a_
+  * **_t_**: step number of sequence
+  * **_auct_**: feature vector
+    * aggregated statistical features of auctions in time period _t_
+    * **`click_cnt`, `imp_cnt`, `cost`, `ctr`, `cvr`, `ppc`, etc.**
+* Action **_a_**
   * decision of generating the real-time bidding price for each auction
-* Reward _r(s, a)_
-  * The income (in terms of _PUR_AMT_) gained according to a specific action a under state s
-* Episode _ep_
-  * 1 day
+  * 직접 bid price를 생성하기보다는,
+  * control-by-model: linear approximator
+  * Set _**alpha**_
+    * _opt_bidprice = **alpha** * PCVR_
+    > _PCVR_: predictive conversion rate  
+    > Previous studies have shown that the optimal bid price has a linear relationship with the impression-level evaluation (e.g. CTR)
+* Reward **_r(s, a)_**
+  * The income (in terms of **_PUR_AMT_**) gained according to a specific action a under state s
+* Episode **_ep_**
+  * **1 day**
+  * 각 day마다 24개의 step, 각 episode는 같은 일반적인 experience를 가질 것이다.
 
-### Robust MDP model
+### Algorithm
+`Algorithm 1. DQN Learning` 참고
+
+### Massive-agent Model
+`Figure 3: Massive-agent Framework`
+* 각 ad마다 자신만의 state에 대하여 optimal policy를 학습한 독립적인 agent를 deploy
+  -> Agent끼리의 competition때문에 global performance가 감소
+* Core idea: private competitive objective + public cooperative objective
+  1. Cooperative reward: global reward of all the agents
+  2. Competitive reward: its own reward
+
+### Hyper-parameters settings
+
+Hyper-parameter | Setting
+:-: | :-:
+Target network update period | 10000 steps
+Memory size | 1 million
+Learning rate | 0.0001 with RMSProp method
+Batch size | 300
+Network structure | 4-layer DNN
+DNN layer sizes | [15, 300, 200, 100]
 
 ## Evaluation
+* 비교 Models
+  * Baseline: Keyword-level bidding (KB)
+  * RL with auction-level MDP (AMDP)
+  * RL with robust MDP (RMDP)
+  * Massive-agent RL with robust MDP (M-RMDP)
+* Evaluation metric
+  * `PUR_AMT / COST` under the same `COST` constraint
 
 ### Offline
+(i) How does the DRL algorithm works for search auction data?  
+(ii) Does RMDP outperform AMDP under changing environment?  
+(iii) Is the multi-agent problem well handled by M-RMDP?  
 1. Single-agent
-    * 만든 모델들끼리 비교
-    * `PUR_AMT / COST`
 2. Multi-agent
 
 ### Online
