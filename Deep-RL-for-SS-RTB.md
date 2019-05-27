@@ -20,7 +20,7 @@
   * constraint: _PUR_AMT<sub>d</sub>_ 는 advertiser의 기대치인 _g_ 보다 작아서는 안 된다.
 * 식:
   * _max PUR_AMT<sub>d</sub> / COST<sub>d</sub>  s.t. PUR_AMT<sub>d</sub> >= g_
-  * = _max PUR_AMT<sub>d</sub>  s.t. COST<sub>d</sub> >= c_
+  * = _max PUR_AMT<sub>d</sub>  s.t. COST<sub>d</sub> = c_
 
 ## Dataset
 * Alibaba's search auction platform의 1000개의 큰 ads
