@@ -5,7 +5,7 @@
   > TensorFlow Lite를 이용하여 mobile이나 IoT과 같은 다른 platform에서 모델을 deploy
 
 ## TensorFlow Functions and Graphs
-TF 1.x에서는 `session.run`을 통해 입력과 함수를 지정하여 함수를 호출하였다. TF 2.0에서는 세션 대신 `tf.function()`를 사용한다. 이렇게 하면 TF가 이 함수를 하나의 그래프로 실행하기 위해 JIT 컴파일을 한다. 이 메커니즘 덕분에 TF 2.0에서 default (eager) 모드가 그래프 모드가 아니지만, 그래프의 장점을 모두 계승할 수 있었다.
+TF 1.x에서는 `session.run`을 통해 입력과 함수를 지정하여 함수를 호출하였다. TF 2.0에서는 세션 대신 `tf.function()`를 사용한다. 이렇게 하면 TF가 이 함수를 하나의 그래프로 실행하기 위해 JIT 컴파일을 한다. 이 메커니즘 덕분에 TF 2.0에서 default 모드가 그래프 모드가 아닌 eager 모드이지만, 그래프의 장점을 모두 계승할 수 있었다.
 
 ```python
 # TF 1.x
