@@ -5,7 +5,8 @@
   > TensorFlow Lite를 이용하여 mobile이나 IoT과 같은 다른 platform에서 모델을 deploy
 
 ## TensorFlow Functions and Graphs
-TF 1.x에서는 `session.run`을 통해 입력과 함수를 지정하여 함수를 호출하였다. TF 2.0에서는 세션 대신 `tf.function()`를 사용한다. 이렇게 하면 TF가 이 함수를 하나의 그래프로 실행하기 위해 JIT 컴파일을 한다. 이 메커니즘 덕분에 TF 2.0에서 default 모드가 그래프 모드가 아닌 eager 모드이지만, 그래프의 장점을 모두 계승할 수 있었다.
+TF 1.x에서는 `session.run`을 통해 입력과 함수를 지정하여 함수를 호출하였다. TF 2.0에서는 세션 대신 `tf.function()`를 사용한다. 이렇게 하면 TF가 이 함수를 하나의 그래프로 실행하기 위해 JIT 컴파일을 한다. 이 메커니즘 덕분에 TF 2.0에서 default 모드가 그래프 모드가 아닌 eager 모드이지만, 그래프의 장점을 모두 가져올 수 있었다.
+(Eager Execution for Faster Prototyping, Graph for Execution)
 
 ```python
 # TF 1.x
@@ -65,5 +66,7 @@ TF function에서 본래의 python function도 쉽게 가져올 수 있다.
     * `for _ in dataset` -> `dataset.reduce`
 2. 다음으로는 TF는 이 업그레이드된 함수를 call하는데, argument를 pass하는 대신, symbolic tensor(실제 값은 없고, 이름과 data type, shape만 들어있는 tensor)를 pass한다.
 3. 이 TF 함수를 tracing하여 그래프가 만들어진다.
+
+이제 이 함수는 그래프 모드로 실행된다.
 
 AutoGraph는 임의의 중첩된 control flow도 지원한다. 시퀀스(sequence) 모델, 강화 학습, 독자적인 훈련 루프 등 복잡한 머신러닝 프로그램을 간결하면서 높은 성능을 내도록 구현할 수 있다.
