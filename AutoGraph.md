@@ -66,6 +66,4 @@ TF function에서 본래의 python function도 쉽게 가져올 수 있다.
 2. 다음으로는 TF는 이 업그레이드된 함수를 call하는데, argument를 pass하는 대신, symbolic tensor(실제 값은 없고, 이름과 data type, shape만 들어있는 tensor)를 pass한다.
 3. 이 TF 함수를 tracing하여 그래프가 만들어진다.
 
-이 함수는 이제 그래프 모드에서 실행될 것이다. (그래프 모드에서는 아무 computation도 하지 않는다.)
-
 AutoGraph는 임의의 중첩된 control flow도 지원한다. 시퀀스(sequence) 모델, 강화 학습, 독자적인 훈련 루프 등 복잡한 머신러닝 프로그램을 간결하면서 높은 성능을 내도록 구현할 수 있다.
