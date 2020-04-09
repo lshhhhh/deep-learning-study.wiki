@@ -9,7 +9,7 @@ Graph embedding은 다른 레벨의 granularity(단위의 세밀함: node 레벨
 * 각 node를 arbitrary representation vector로 나타내고, 그래프를 traverse한다. 한 node vector과 그 다음 step의 node vector를 나란히 옆에 배열하는 방식의 행렬로 traversal의 step들을 aggregate할 수 있다. 그리고 그렇게 graph를 나타낸 행렬을 RNN에 feed할 수 있다.
     Traversals에서 일부를 잘라낸 step들을 RNN의 input으로도 사용할 수 있을거다. 이것은 문장 안의 단어 vector들이 합쳐지는 것과 유사하다.
 * DeepWalk는 아래 식을 이용하여 일련의 random walks를 완성하고자 한다.
-    ![image](https://media.oss.navercorp.com/user/8477/files/7852ee00-533e-11ea-872d-f149870ee741)  
+    ![image](https://8477/files/7852ee00-533e-11ea-872d-f149870ee741)  
     목표: 여태까지 random walk로 방문한 이전의 모든 node들 다음으로 v<sub>i</sub>가 관찰될 확률 예측
     > v<sub>i</sub>: i번째 node
     > Pr: probability
@@ -30,7 +30,7 @@ Graph embedding은 다른 레벨의 granularity(단위의 세밀함: node 레벨
     작동 방식을 떠올려보면 BFS는 local neighbor들을 학습하기에 이상적이고, DFS는 global variable들을 학습하기 좋을 것이다.
     Task에 따라 두 priority를 switch하며 진행할 수 있을 것이다. 즉 single graph에 대해, Node2vec은 parameter의 값에 따라 다른 결과를 낼 수 있다.
 * Node2vec도 DeepWalk와 같이 walks의 latent embedding을 NN의 input으로 사용해 node를 분류한다.
-* ![image](https://media.oss.navercorp.com/user/8477/files/3b3d2a80-5343-11ea-9beb-05e3b2432041)  
+* ![image](https:/477/files/3b3d2a80-5343-11ea-9beb-05e3b2432041)  
     실험을 통해 증명된 것은
     * BFS: structural roles (hubs, bridges, outliers, etc.)에 따른 분류에 사용하기 좋고,
     * DFS: community 중심 분류에 좋다는 것이다.
@@ -39,7 +39,7 @@ Graph embedding은 다른 레벨의 granularity(단위의 세밀함: node 레벨
 * Graph의 sub-graph embedding
 * Doc2vec에서의 equation의 변형으로 그 논문에서의 inspiration과 비슷하고, 같은 방법으로 증명될 수 있다.  
     "document : sentences : words" <-> "graph : sub-graphs : nodes"  
-    ![image](https://media.oss.navercorp.com/user/8477/files/2c0cab80-5348-11ea-8efd-563e82006a91)  
+    ![image](https://8477/files/2c0cab80-5348-11ea-8efd-563e82006a91)  
     > V: vocab list
     > d~: doc embedding vector
     > w<sub>j</sub>~: w<sub>j</sub> embedding vector
