@@ -19,7 +19,7 @@ Model param이 이미 학습되었다고 가정하고 embedding 생성 방법(3.
 ### 3.1 Embedding generation (i.e., forward propagation) algorithm
 일단 K aggregator functions (AGGREGATE<sub>k</sub>, ∀k ∈ {1, ..., K})의 param, W<sub>k</sub>를 포함한 모든 model param은 학습되어 고정된 값들이다. 
 
-<img src="https://media.oss.navercorp.com/user/8477/files/ff478500-5cb3-11ea-841e-cb2403b81af1" width="700px">
+<img src="https://user-images.githubusercontent.com/15307015/78907444-ac839900-7abb-11ea-92b6-efb069ec7439.png" width="700px">
 
 위 iteration 반복할수록 점점 더 먼 범위의 이웃 노드의 information을 aggregate할 수 있다. AGGREGATE<sub>k</sub> 함수로는 다양한 변형들(3.3)이 있다.
 
@@ -29,7 +29,7 @@ Model param이 이미 학습되었다고 가정하고 embedding 생성 방법(3.
 ### 3.2 Learning the parameters of GraphSAGE
 Graph-based loss function을 z<sub>u</sub>에 적용하고, W<sub>k</sub>와 aggregation function의 param을 stochastic gradient descent로 tuning한다. Loss function은 가까운 노드는 비슷한, 이질적인 노드는 더욱 차이나는 representation을 가지도록 만든다.  
 
-<img width="618" alt="스크린샷 2020-03-03 오후 1 00 13" src="https://media.oss.navercorp.com/user/8477/files/3e76e400-5d4f-11ea-8222-d25044b6c002">  
+<img width="618" alt="스크린샷 2020-03-03 오후 1 00 13" src="https://user-images.githubusercontent.com/15307015/78907453-b1e0e380-7abb-11ea-8f7a-e6ef699abe8f.png">  
 
 * v: u의 fixed-length random walk 위에 공동? 등장하는 노드
 * σ: sigmoid function
@@ -47,8 +47,8 @@ Graph-based loss function을 z<sub>u</sub>에 적용하고, W<sub>k</sub>와 agg
 * Mean aggregator
 * LSTM aggregator
   * larger expressive capability, but not symmetric (sequential)
-* Pooling aggregator
-  <img width="618" alt="스크린샷 2020-03-03 오후 1 52 38" src="https://media.oss.navercorp.com/user/8477/files/4d14c980-5d56-11ea-81ae-a82f0a71435d">
+* Pooling aggregator  
+  <img width="618" alt="스크린샷 2020-03-03 오후 1 52 38" src="https://user-images.githubusercontent.com/15307015/78907467-b4433d80-7abb-11ea-916d-730623e657fe.png">
   * symmetric and trainable
   * max-pooling, mean-pooling 성능 비슷, 그래서 뒤 실험에서 max-pooling으로 사용
 
