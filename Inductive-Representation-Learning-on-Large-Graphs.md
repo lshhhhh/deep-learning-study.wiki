@@ -13,7 +13,7 @@
 * Key idea:  
   How to aggregate feature information from a node’s local neighborhood (e.g., the degrees or text attributes of nearby nodes)
 
-<img src="https://media.oss.navercorp.com/user/8477/files/1cbc2500-5c9b-11ea-90af-73b0bd56c9c3" width="800px">
+<img src="https://miro.medium.com/max/5688/1*t3ODGTJC5bcRFDKVaih3pA.png" width="800px">
 
 Model param이 이미 학습되었다고 가정하고 embedding 생성 방법(3.1)을 알아보고, model param 학습 방법(3.2)을 알아보자.
 ### 3.1 Embedding generation (i.e., forward propagation) algorithm
